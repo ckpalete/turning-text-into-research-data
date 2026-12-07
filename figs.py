@@ -12,15 +12,19 @@ import sim
 OUT = "figures"
 os.makedirs(OUT, exist_ok=True)
 
-# palette (validated: dataviz reference instance, slots 1-3, light surface)
-BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
-SURFACE = "#fcfcfb"
-INK, INK2, MUTED = "#0b0b0b", "#52514e", "#898781"
-GRID, AXIS = "#e1e0d9", "#c3c2b7"
+# SAFE palette (validated with dataviz validate_palette.js, light surface #FFFFFF:
+# all checks pass; green/red CVD pair sits in the 6-8 band, which is legal here
+# because every series is directly labelled)
+BLUE   = "#005EA8"   # SAFE blue      -> rectified (the answer)
+RED    = "#B4553F"   # warm           -> naive (the broken estimator)
+GREEN  = "#5F9B18"   # SAFE green     -> hand-labeled only
+SURFACE = "#FFFFFF"
+INK, INK2, MUTED = "#1A1A1A", "#3F4A55", "#6E7B8C"
+GRID, AXIS = "#DCE0E6", "#B9C0C8"
 
 plt.rcParams.update({
     "font.family": "sans-serif",
-    "font.sans-serif": ["DejaVu Sans"],
+    "font.sans-serif": ["Liberation Sans", "DejaVu Sans"],
     "figure.facecolor": SURFACE,
     "axes.facecolor": SURFACE,
     "axes.edgecolor": AXIS,
@@ -45,7 +49,7 @@ EST_LABEL = {
     "labeled_only": "Hand-labeled only\n(n=200)",
     "rectified": "Rectified\n(both)",
 }
-EST_COLOR = {"naive": ORANGE, "labeled_only": MUTED, "rectified": BLUE}
+EST_COLOR = {"naive": RED, "labeled_only": GREEN, "rectified": BLUE}
 
 
 def save(fig, name):
